@@ -15,8 +15,14 @@ function App() {
   useEffect(() => {
     const backendUrl = process.env.NODE_ENV === 'production' 
       ? window.location.origin 
-      : 'http://localhost:3001';
-    const newSocket = io(backendUrl);
+      : 'http://localhost:8080';
+    
+    console.log('Connecting to:', backendUrl);
+    const newSocket = io(backendUrl, {
+      transports: ['websocket', 'polling'],
+      timeout: 10000,
+      forceNew: true
+    });
     setSocket(newSocket);
 
     newSocket.on('waiting_for_opponent', (data) => {

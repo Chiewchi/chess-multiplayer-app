@@ -1,0 +1,35 @@
+{
+  "name": "chess-multiplayer-app",
+  "description": "Real-time multiplayer chess web application",
+  "runtime": "nodejs18.x",
+  "architecture": "x86_64",
+  "deployment": {
+    "type": "container",
+    "platform": "aws-app-runner",
+    "auto_scaling": {
+      "min_instances": 1,
+      "max_instances": 3,
+      "target_cpu": 70
+    }
+  },
+  "environment": {
+    "NODE_ENV": "production",
+    "PORT": "8080"
+  },
+  "health_check": {
+    "path": "/health",
+    "interval": 20,
+    "timeout": 5,
+    "healthy_threshold": 2,
+    "unhealthy_threshold": 3
+  },
+  "networking": {
+    "port": 8080,
+    "protocol": "HTTP",
+    "websocket_support": true
+  },
+  "resources": {
+    "cpu": "0.25 vCPU",
+    "memory": "0.5 GB"
+  }
+}

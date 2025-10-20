@@ -43,11 +43,18 @@ app.get('*', (req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 8080;
 
 // Health check endpoint for App Runner
 app.get('/health', (req, res) => {
   res.status(200).json({ status: 'healthy', timestamp: new Date().toISOString() });
+});
+
+server.on('error', (err) => {
+  if (err.code === 'EADDRINUSE') {
+    console.error(`Port ${PORT} is in use. Try: pkill -f node`);
+    process.exit(1);
+  }
 });
 
 server.listen(PORT, () => {

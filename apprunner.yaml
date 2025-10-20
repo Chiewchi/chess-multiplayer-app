@@ -13,7 +13,7 @@ run:
   runtime-version: 18
   command: cd server && npm start
   network:
-    port: 3001
+    port: 8080
     env: PORT
   env:
     - name: NODE_ENV
